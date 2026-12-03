@@ -26,10 +26,10 @@ def init_db():
         if not c.execute("SELECT id FROM employees WHERE employee_code='ADMIN001'").fetchone():
             c.execute("INSERT INTO employees(employee_code,full_name,pin_hash,role,created_at) VALUES(?,?,?,?,?)",
                 ("ADMIN001","System Administrator",generate_password_hash("246810"),"admin",now()))
-init_db()
-
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+init_db()
 
 def login_required(fn):
     @wraps(fn)
